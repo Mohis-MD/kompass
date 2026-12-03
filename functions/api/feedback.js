@@ -12,7 +12,7 @@ async function accessUser(request, env) {
   const jwt = request.headers.get("Cf-Access-Jwt-Assertion"); if (!jwt || !env.ACCESS_TEAM || !env.ACCESS_AUD) return null;
   const [h, p, sig] = jwt.split("."); if (!h || !p || !sig) return null;
   const head = dec(h), body = dec(p), iss = `https://${env.ACCESS_TEAM}.cloudflareaccess.com`, now = Math.floor(Date.now() / 1000);
-  if (body.iss !== iss || !(Array.isArray(body.aud) ? body.aud : [body.aud]).includes(env.ACCESS_AUD) || !body.exp || body.exp < now) return null;
+  if (body.iss !== iss || !(Array.isArray(body.aud) ? body.aud : [body.aud]).some(a => String(env.ACCESS_AUD).split(",").map(x => x.trim()).includes(a)) || !body.exp || body.exp < now) return null;
   if (!CERTS || Date.now() - CERTS_AT > 3600e3) { CERTS = (await (await fetch(`${iss}/cdn-cgi/access/certs`)).json()).keys; CERTS_AT = Date.now(); }
   const jwk = CERTS.find(k => k.kid === head.kid); if (!jwk) return null;
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);

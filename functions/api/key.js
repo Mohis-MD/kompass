@@ -14,7 +14,8 @@ async function verify(jwt, team, aud) {
   if (!h || !p || !sig) return false;
   const head = dec(h), body = dec(p), iss = `https://${team}.cloudflareaccess.com`;
   if (body.iss !== iss) return false;
-  if (!(Array.isArray(body.aud) ? body.aud : [body.aud]).includes(aud)) return false;
+  const okAud = String(aud).split(",").map(x => x.trim()).filter(Boolean);   // several Access apps (pages.dev + own domain) may be listed, comma-separated
+  if (!(Array.isArray(body.aud) ? body.aud : [body.aud]).some(a => okAud.includes(a))) return false;
   const now = Math.floor(Date.now() / 1000);
   if (!body.exp || body.exp < now || (body.nbf && body.nbf > now + 60)) return false;
   if (!CERTS || Date.now() - CERTS_AT > 3600e3) { CERTS = (await (await fetch(`${iss}/cdn-cgi/access/certs`)).json()).keys; CERTS_AT = Date.now(); }

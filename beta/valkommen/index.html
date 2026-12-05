@@ -62,25 +62,40 @@ footer a{color:var(--ink2)}
 @media (max-width:420px){.brand span.t{display:none}.card{padding:22px 18px}}
 @media (prefers-reduced-motion:reduce){.cta{transition:none}}
 
-#intro{position:fixed;inset:0;z-index:50;background:#04070F;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s}
+#intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(3,6,16,.48);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);transition:opacity .6s ease,visibility .6s}
 #intro.out{opacity:0;visibility:hidden}
 #intro[hidden]{display:none}
-#intro video{width:100%;height:100%;object-fit:contain;background:#04070F}
-#intro .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:16px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(4,7,15,.75))}
-#intro .ib{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:11px 16px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#intro .th{width:min(1120px,100%,calc((100vh - 150px)*16/9));display:flex;flex-direction:column;gap:10px;transform:translateY(0);transition:transform .6s ease}
+#intro.out .th{transform:translateY(16px) scale(.98)}
+#intro .hd{display:flex;align-items:center;gap:12px;color:#fff;font:600 16px/1.2 Inter,system-ui,sans-serif}
+#intro .hd .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#intro .hd .t small{font-weight:400;color:#AEB9DD;margin-left:8px}
+#intro .scr{position:relative;border-radius:16px;overflow:hidden;background:#04070F;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);aspect-ratio:16/9}
+#intro video{display:block;width:100%;height:100%;background:#04070F}
+#intro .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#intro .ib{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 15px;cursor:pointer}
 #intro .ib:hover{background:rgba(255,255,255,.2)}
-#intro .ib:focus-visible{outline:2px solid #3BC8FF;outline-offset:2px}
+#intro .ib:focus-visible,#intro .x:focus-visible{outline:2px solid #3BC8FF;outline-offset:2px}
 #intro .ib.pri{background:#fff;color:#0B1330;border-color:#fff}
-#intro .ib svg{width:18px;height:18px}
-#intro .pg{position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#2DE2B0,#3BC8FF,#C79BFF)}
+#intro .ib svg{width:17px;height:17px;flex:none}
+#intro .x{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+#intro .x svg{width:18px;height:18px}
+#intro .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(4,7,15,.72);color:#fff;font:600 20px/1.3 Inter,system-ui,sans-serif;text-align:center;padding:16px}
+#intro .end[hidden]{display:none}
+#intro .end div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .replay{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font:600 15px/1 Inter,system-ui,sans-serif;color:inherit;background:rgba(127,140,200,.12);border:1px solid rgba(127,140,200,.3);border-radius:999px;padding:10px 16px 10px 10px;cursor:pointer}
 .replay i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2DE2B0,#3BC8FF);color:#04122A;font-style:normal}
 .replay i svg{width:12px;height:12px;margin-left:2px}
-@media (max-width:520px){#intro .ib span{display:none}#intro .ib{padding:11px}}
+@media (max-width:560px){#intro .ib{padding:10px 12px;font-size:14px}#intro .hd .t small{display:none}}
+@media (orientation:landscape) and (max-height:500px){#intro .hd,#intro .bar{display:none}#intro .th{width:min(100%,calc((100vh - 24px)*16/9))}}
 </style></head>
 <body>
-<div id="intro" hidden><div class="pg" id="ipg"></div><video id="iv" playsinline muted preload="auto"></video>
-<div class="ctl"><button class="ib" id="isnd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span data-i="snd"></span></button><button class="ib pri" id="iskip" type="button"><span data-i="skip"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l9 7-9 7zM19 5v14"/></svg></button></div></div>
+<div id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="ittl"><div class="th">
+ <div class="hd"><span class="t" id="ittl"><span data-i="ititle"></span><small data-i="isub"></small></span><button class="x" id="ix" type="button" data-al="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="scr"><video id="iv" playsinline muted controls preload="auto"></video>
+  <div class="end" id="iend" hidden><span data-i="iendt"></span><div><button class="ib" id="iagain" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i="again"></span></button><button class="ib pri" id="icont" type="button"><span data-i="cont"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><small id="icd" style="font:400 14px Inter,system-ui,sans-serif;color:#AEB9DD"></small></div></div>
+ <div class="bar"><button class="ib" id="iback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg><span data-i="back"></span></button><button class="ib" id="isnd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span></span></button><button class="ib" id="irst" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i="again"></span></button><button class="ib pri" id="iskip" type="button"><span data-i="skip"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div></div>
 <div class="wrap">
  <header class="top">
   <div class="brand"><div class="logo" aria-hidden="true">Ψ</div><span class="t" data-i="brand"></span><span class="beta">BETA</span></div>
@@ -137,7 +152,9 @@ const T={
  beta:["<b>Betaversion.</b> Kompassen är i pilotfas och din åsikt behövs. Använd knappen <b>Ge feedback</b> längst ner på varje sida – rapportera fel, saknat innehåll och förslag.","<b>Beetaversio.</b> Kompassi on pilottivaiheessa ja mielipiteesi on tärkeä. Käytä jokaisen sivun alareunan <b>Anna palautetta</b> -painiketta – ilmoita virheistä, puuttuvasta sisällöstä ja ideoista."],
  foot:["Mohamud Abdullahi · Specialiserande läkare i psykiatri","Mohamud Abdullahi · Psykiatriaan erikoistuva lääkäri"],
  snd:["Slå på ljud","Ääni päälle"],
- skip:["Hoppa över","Ohita"],
+ skip:["Till välkomstsidan","Tervetulosivulle"],
+ ititle:["Introduktionsfilm","Esittelyvideo"], isub:["2½ min · svenskt tal, finsk text","2½ min · ruotsinkielinen puhe, suomenkielinen tekstitys"],
+ back:["10 s tillbaka","10 s taaksepäin"], again:["Spela igen","Toista uudelleen"], cont:["Fortsätt","Jatka"], iendt:["Vill du se filmen igen?","Haluatko katsoa videon uudelleen?"],
  film:["Se introduktionsfilmen (2½ min)","Katso esittelyvideo (2½ min)"],
  foot2:["Endast i utbildningssyfte – inte en vårdriktlinje.","Vain koulutustarkoitukseen – ei hoitosuositus."]
 };
@@ -153,22 +170,34 @@ const q=new URLSearchParams(location.search).get("lang")||(/tervetuloa/.test(loc
 set((q||s||(/^fi/i.test(navigator.language||"")?"fi":"sv"))==="fi"?1:0);
 }
 
-/* intro film: plays first, then fades into the welcome page */
+/* intro film: theatre player over the welcome page */
 {
-const box=document.getElementById("intro"), v=document.getElementById("iv"), snd=document.getElementById("isnd"), pg=document.getElementById("ipg");
+const box=document.getElementById("intro"), v=document.getElementById("iv"), snd=document.getElementById("isnd"), end=document.getElementById("iend");
 const base=/\/tervetuloa\/?/.test(location.pathname)?location.pathname.replace(/tervetuloa\/?.*$/,"valkommen/"):"";
-const src=base+((Math.max(screen.width,screen.height)*(devicePixelRatio||1)>1600)?"intro.mp4":"intro-720.mp4");
+const src=base+((Math.min(innerWidth,1120)*(devicePixelRatio||1)>1400)?"intro.mp4":"intro-720.mp4");
 v.poster=base+"intro-poster.jpg";
+const L=()=>document.documentElement.lang==="fi"?1:0;
 const SND=[["Slå på ljud","Ääni päälle"],["Stäng av ljud","Ääni pois"]];
-const lbl=()=>{ const l=document.documentElement.lang==="fi"?1:0; snd.querySelector("span").textContent=SND[v.muted?0:1][l]; snd.setAttribute("aria-pressed",String(!v.muted)); };
-function close(){ try{ localStorage.setItem("kwintro","1"); }catch(e){} box.classList.add("out"); v.pause(); setTimeout(()=>{ box.hidden=true; box.classList.remove("out"); },850); document.getElementById("go").focus({preventScroll:true}); }
-function open(withSound){ box.hidden=false; box.classList.remove("out"); if(!v.src) v.src=src; v.currentTime=0; v.muted=!withSound; lbl();
-  const p=v.play(); if(p&&p.catch) p.catch(()=>{ if(withSound){ v.muted=true; lbl(); v.play().catch(()=>close()); } else close(); }); document.getElementById("iskip").focus({preventScroll:true}); }
-v.addEventListener("ended",close); v.addEventListener("error",()=>{ if(!box.hidden) close(); });
-v.addEventListener("timeupdate",()=>{ if(v.duration) pg.style.width=(v.currentTime/v.duration*100)+"%"; });
-snd.onclick=()=>{ v.muted=!v.muted; lbl(); };
-document.getElementById("iskip").onclick=close;
-document.addEventListener("keydown",e=>{ if(!box.hidden&&e.key==="Escape") close(); });
+const lbl=()=>{ snd.querySelector("span").textContent=SND[v.muted?0:1][L()]; snd.setAttribute("aria-pressed",String(!v.muted)); document.getElementById("ix").setAttribute("aria-label",L()?"Sulje video":"Stäng filmen"); };
+let tm=null;
+function close(){ clearTimeout(tm); v.pause(); v.muted=true; try{ localStorage.setItem("kwintro","1"); }catch(e){} box.classList.add("out"); v.pause(); setTimeout(()=>{ box.hidden=true; box.classList.remove("out"); end.hidden=true; },650); document.getElementById("go").focus({preventScroll:true}); }
+function play(){ end.hidden=true; clearTimeout(tm); const p=v.play(); if(p&&p.catch) p.catch(()=>{ if(!v.muted){ v.muted=true; lbl(); v.play().catch(()=>{}); } }); }
+function open(withSound){ box.hidden=false; box.classList.remove("out"); if(!v.src) v.src=src; v.currentTime=0; v.muted=!withSound; lbl(); play(); document.getElementById("iskip").focus({preventScroll:true}); }
+let cd=0;
+function done(){ if(!end.hidden) return; end.hidden=false; document.getElementById("iagain").focus({preventScroll:true}); cd=10; const c=document.getElementById("icd"); const tick=()=>{ c.textContent=(L()?"Jatketaan ":"Fortsätter om ")+cd+" s"; if(cd--<=0){ close(); return; } tm=setTimeout(tick,1000); }; tick(); }
+/* only end when both picture and sound are finished */
+v.addEventListener("ended",done);
+v.addEventListener("timeupdate",()=>{ if(v.duration&&v.currentTime>=v.duration-0.05&&v.paused) done(); });
+v.addEventListener("play",()=>{ end.hidden=true; clearTimeout(tm); });
+v.addEventListener("seeking",()=>{ if(v.currentTime<v.duration-0.5){ end.hidden=true; clearTimeout(tm); } });
+v.addEventListener("volumechange",lbl);
+v.addEventListener("error",()=>{ if(!box.hidden&&!v.currentTime) close(); });
+snd.onclick=()=>{ v.muted=!v.muted; if(!v.muted&&v.volume===0) v.volume=1; lbl(); };
+document.getElementById("iback").onclick=()=>{ v.currentTime=Math.max(0,v.currentTime-10); play(); };
+document.getElementById("irst").onclick=document.getElementById("iagain").onclick=()=>{ v.currentTime=0; play(); };
+document.getElementById("iskip").onclick=document.getElementById("icont").onclick=document.getElementById("ix").onclick=close;
+box.addEventListener("click",e=>{ if(e.target===box) close(); });
+document.addEventListener("keydown",e=>{ if(box.hidden) return; if(e.key==="Escape") close(); else if(e.target.tagName!=="VIDEO"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){ v.currentTime=Math.max(0,v.currentTime+(e.key==="ArrowLeft"?-5:5)); e.preventDefault(); } else if(e.target.tagName!=="BUTTON"&&e.target.tagName!=="VIDEO"&&e.key===" "){ v.paused?play():v.pause(); e.preventDefault(); } });
 document.getElementById("replay").onclick=()=>open(true);
 document.getElementById("sv").addEventListener("click",lbl); document.getElementById("fi").addEventListener("click",lbl);
 let seen=null; try{ seen=localStorage.getItem("kwintro"); }catch(e){}

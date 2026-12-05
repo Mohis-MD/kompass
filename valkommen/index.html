@@ -30,16 +30,18 @@ body:before{content:"";position:fixed;inset:-20%;z-index:0;background:radial-gra
 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(36px,7vh,80px)}
 h1{font-family:"Inter Display",Inter,sans-serif;font-weight:600;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);max-width:34em;margin:0 0 26px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px;margin:0 0 28px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 28px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .stat b{display:block;font-family:"Inter Display",Inter,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(120deg,#2DE2B0,#3BC8FF 50%,#C79BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{font-size:13px;color:var(--ink2)}
+.stat span{display:block;font-size:13px;color:var(--ink2);overflow-wrap:anywhere;hyphens:auto}
 .info{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .info li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
 .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line)}
 .ico svg{width:18px;height:18px}
 .info h3{margin:2px 0 2px;font-size:15px;font-weight:700}
 .info p{margin:0;color:var(--ink2);font-size:15px}
+.intro .lead,.intro h1{hyphens:manual}
 .card{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:24px;padding:28px 26px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);position:sticky;top:24px}
 .card h2{font-family:"Inter Display",Inter,sans-serif;font-weight:600;font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
 .card .sub{color:var(--ink2);font-size:15px;margin:0 0 20px}
@@ -98,8 +100,8 @@ const T={
  brand:["Psykiatrins kompass","Psykiatrian kompassi"],
  h1:["Välkommen till Psykiatrins kompass","Tervetuloa Psykiatrian kompassiin"],
  lead:["En tvåspråkig handbok och studieguide för specialiserande läkare i psykiatri – skattningsskalor, läkemedel, lagen och jouren samlade på ett ställe, på svenska och finska.","Kaksikielinen käsikirja ja opiskeluopas psykiatriaan erikoistuville lääkäreille – arviointiasteikot, lääkkeet, laki ja päivystys yhdessä paikassa, suomeksi ja ruotsiksi."],
- s1:["skattningsskalor","arviointiasteikkoa"], s2:["kliniska guider","kliinistä opasta"], s3:["läkemedel","lääkettä"], s4:["studienoter","opiskelumuistiinpanoa"],
- u1t:["För det kliniska vardagsarbetet","Kliiniseen arkeen"],
+ s1:["skalor","asteikkoa"], s2:["guider","opasta"], s3:["läkemedel","lääkettä"], s4:["studienoter","muistiinpanoa"],
+ u1t:["För den kliniska vardagen","Kliiniseen arkeen"],
  u1:["Snabba svar på jouren och avdelningen: skalor med automatisk poängräkning och rapport, provplaner, lagparagrafer, omräkningar och interaktionskontroll.","Nopeat vastaukset päivystykseen ja osastolle: asteikot automaattisella pisteytyksellä ja raportilla, koesuunnitelmat, lakipykälät, muunnokset ja yhteisvaikutusten tarkistus."],
  u2t:["Ett stöd – inte en riktlinje","Tuki – ei hoitosuositus"],
  u2:["Bygger på Käypä hoito, produktresuméer och nordiska källor. Ersätter inte klinisk bedömning, lokala anvisningar eller handledning.","Perustuu Käypä hoito -suosituksiin, valmisteyhteenvetoihin ja pohjoismaisiin lähteisiin. Ei korvaa kliinistä arviota, paikallisia ohjeita eikä ohjausta."],

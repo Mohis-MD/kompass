@@ -174,8 +174,8 @@ set((q||s||(/^fi/i.test(navigator.language||"")?"fi":"sv"))==="fi"?1:0);
 {
 const box=document.getElementById("intro"), v=document.getElementById("iv"), snd=document.getElementById("isnd"), end=document.getElementById("iend");
 const base=/\/tervetuloa\/?/.test(location.pathname)?location.pathname.replace(/tervetuloa\/?.*$/,"valkommen/"):"";
-const src=base+((Math.min(innerWidth,1120)*(devicePixelRatio||1)>1400)?"intro.mp4":"intro-720.mp4");
-v.poster=base+"intro-poster.jpg";
+const src=base+((Math.min(innerWidth,1120)*(devicePixelRatio||1)>1400)?"intro.mp4":"intro-720.mp4")+"?v=2";
+v.poster=base+"intro-poster.jpg?v=2";
 const L=()=>document.documentElement.lang==="fi"?1:0;
 const SND=[["Slå på ljud","Ääni päälle"],["Stäng av ljud","Ääni pois"]];
 const lbl=()=>{ snd.querySelector("span").textContent=SND[v.muted?0:1][L()]; snd.setAttribute("aria-pressed",String(!v.muted)); document.getElementById("ix").setAttribute("aria-label",L()?"Sulje video":"Stäng filmen"); };

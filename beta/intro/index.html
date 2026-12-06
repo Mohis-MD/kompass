@@ -103,7 +103,7 @@ const I={
  vt:["Introduktionsfilm","Esittelyvideo"],
  play:["Se introduktionen","Katso esittely"],
  cap1:["2½ min","2½ min"],
- cap2:["Svenskt tal · finsk text","Ruotsinkielinen puhe · suomenkielinen tekstitys"],
+ cap2:["Svenskt tal · finsk text","Suomenkielinen puhe · ruotsinkielinen tekstitys"],
  s1:["skattningsskalor","arviointiasteikkoa"],
  s2:["läkemedel","lääkettä"],
  s3:["guider","opasta"],
@@ -125,8 +125,11 @@ const q=new URLSearchParams(location.search).get("lang");
 set((q||pre||(/^fi/i.test(navigator.language)?"fi":"sv"))==="fi"?1:0);
 const v=document.getElementById("v"), pb=document.getElementById("play");
 const big=Math.min(innerWidth,980)*(devicePixelRatio||1)>1400;
-v.poster="../valkommen/intro-cover.jpg?v=1";
-v.src="../valkommen/"+(big?"intro.mp4":"intro-720.mp4")+"?v=2";
+const vsrc=l=>"../valkommen/intro"+(l?"-fi":"")+(big?"":"-720")+".mp4?v=3";
+const vcov=l=>"../valkommen/intro"+(l?"-fi":"")+"-cover.jpg?v=3";
+let vl=lang; v.poster=vcov(vl); v.src=vsrc(vl);
+const relang=()=>{ if(vl===lang) return; vl=lang; const was=!v.paused; v.poster=vcov(vl); v.src=vsrc(vl); v.currentTime=0; if(was) v.play().catch(()=>{}); };
+document.getElementById("sv").addEventListener("click",relang); document.getElementById("fi").addEventListener("click",relang);
 pb.onclick=()=>{ pb.hidden=true; v.controls=true; v.muted=false; const p=v.play(); if(p&&p.catch) p.catch(()=>{ v.muted=true; v.play().catch(()=>{}); }); };
 v.addEventListener("ended",()=>{ v.controls=false; pb.hidden=false; pb.querySelector("em").textContent=lang?"Katso uudelleen":"Se igen"; });
 }

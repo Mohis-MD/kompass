@@ -153,7 +153,7 @@ const T={
  foot:["Mohamud Abdullahi · Specialiserande läkare i psykiatri","Mohamud Abdullahi · Psykiatriaan erikoistuva lääkäri"],
  snd:["Slå på ljud","Ääni päälle"],
  skip:["Till välkomstsidan","Tervetulosivulle"],
- ititle:["Introduktionsfilm","Esittelyvideo"], isub:["2½ min · svenskt tal, finsk text","2½ min · ruotsinkielinen puhe, suomenkielinen tekstitys"],
+ ititle:["Introduktionsfilm","Esittelyvideo"], isub:["2½ min · svenskt tal, finsk text","2½ min · suomenkielinen puhe, ruotsinkielinen tekstitys"],
  back:["10 s tillbaka","10 s taaksepäin"], again:["Spela igen","Toista uudelleen"], cont:["Fortsätt","Jatka"], iendt:["Vill du se filmen igen?","Haluatko katsoa videon uudelleen?"],
  film:["Se introduktionsfilmen (2½ min)","Katso esittelyvideo (2½ min)"],
  foot2:["Endast i utbildningssyfte – inte en vårdriktlinje.","Vain koulutustarkoitukseen – ei hoitosuositus."]
@@ -174,15 +174,19 @@ set((q||s||(/^fi/i.test(navigator.language||"")?"fi":"sv"))==="fi"?1:0);
 {
 const box=document.getElementById("intro"), v=document.getElementById("iv"), snd=document.getElementById("isnd"), end=document.getElementById("iend");
 const base=/\/tervetuloa\/?/.test(location.pathname)?location.pathname.replace(/tervetuloa\/?.*$/,"valkommen/"):"";
-const src=base+((Math.min(innerWidth,1120)*(devicePixelRatio||1)>1400)?"intro.mp4":"intro-720.mp4")+"?v=2";
-v.poster=base+"intro-poster.jpg?v=2";
+const BIG=(Math.min(innerWidth,1120)*(devicePixelRatio||1)>1400);
+/* one film per language: Swedish voice + Finnish text, or Finnish voice + Swedish text */
+const vlang=()=>document.documentElement.lang==="fi"?"fi":"sv";
+const srcFor=l=>base+"intro"+(l==="fi"?"-fi":"")+(BIG?"":"-720")+".mp4?v=3";
+const posterFor=l=>base+"intro"+(l==="fi"?"-fi":"")+"-poster.jpg?v=3";
+let curLang=vlang(); v.poster=posterFor(curLang);
 const L=()=>document.documentElement.lang==="fi"?1:0;
 const SND=[["Slå på ljud","Ääni päälle"],["Stäng av ljud","Ääni pois"]];
 const lbl=()=>{ snd.querySelector("span").textContent=SND[v.muted?0:1][L()]; snd.setAttribute("aria-pressed",String(!v.muted)); document.getElementById("ix").setAttribute("aria-label",L()?"Sulje video":"Stäng filmen"); };
 let tm=null;
 function close(){ clearTimeout(tm); v.pause(); v.muted=true; try{ localStorage.setItem("kwintro","1"); }catch(e){} box.classList.add("out"); v.pause(); setTimeout(()=>{ box.hidden=true; box.classList.remove("out"); end.hidden=true; },650); document.getElementById("go").focus({preventScroll:true}); }
 function play(){ end.hidden=true; clearTimeout(tm); const p=v.play(); if(p&&p.catch) p.catch(()=>{ if(!v.muted){ v.muted=true; lbl(); v.play().catch(()=>{}); } }); }
-function open(withSound){ box.hidden=false; box.classList.remove("out"); if(!v.src) v.src=src; v.currentTime=0; v.muted=!withSound; lbl(); play(); document.getElementById("iskip").focus({preventScroll:true}); }
+function open(withSound){ box.hidden=false; box.classList.remove("out"); if(!v.src||curLang!==vlang()){ curLang=vlang(); v.src=srcFor(curLang); v.poster=posterFor(curLang); } v.currentTime=0; v.muted=!withSound; lbl(); play(); document.getElementById("iskip").focus({preventScroll:true}); }
 let cd=0;
 function done(){ if(!end.hidden) return; end.hidden=false; document.getElementById("iagain").focus({preventScroll:true}); cd=10; const c=document.getElementById("icd"); const tick=()=>{ c.textContent=(L()?"Jatketaan ":"Fortsätter om ")+cd+" s"; if(cd--<=0){ close(); return; } tm=setTimeout(tick,1000); }; tick(); }
 /* only end when both picture and sound are finished */
@@ -199,7 +203,8 @@ document.getElementById("iskip").onclick=document.getElementById("icont").onclic
 box.addEventListener("click",e=>{ if(e.target===box) close(); });
 document.addEventListener("keydown",e=>{ if(box.hidden) return; if(e.key==="Escape") close(); else if(e.target.tagName!=="VIDEO"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){ v.currentTime=Math.max(0,v.currentTime+(e.key==="ArrowLeft"?-5:5)); e.preventDefault(); } else if(e.target.tagName!=="BUTTON"&&e.target.tagName!=="VIDEO"&&e.key===" "){ v.paused?play():v.pause(); e.preventDefault(); } });
 document.getElementById("replay").onclick=()=>open(true);
-document.getElementById("sv").addEventListener("click",lbl); document.getElementById("fi").addEventListener("click",lbl);
+const swapLang=()=>{ lbl(); if(curLang===vlang()) return; curLang=vlang(); v.poster=posterFor(curLang); if(v.src){ const was=!v.paused; v.src=srcFor(curLang); v.currentTime=0; end.hidden=true; if(was&&!box.hidden) play(); } };
+document.getElementById("sv").addEventListener("click",swapLang); document.getElementById("fi").addEventListener("click",swapLang);
 let seen=null; try{ seen=localStorage.getItem("kwintro"); }catch(e){}
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData);
 if(!seen&&!calm&&!/[?&]intro=0/.test(location.search)||/[?&]intro=1/.test(location.search)) open(false);

@@ -1,6 +1,6 @@
 {
-  "name": "Psykiatrins kompass (test)",
-  "short_name": "Kompass test",
+  "name": "Psykiatrins kompass (alpha)",
+  "short_name": "Kompass alpha",
   "description": "Handbok och studieguide för specialiserande läkare i psykiatri – Psykiatrian kompassi.",
   "lang": "sv",
   "start_url": "./",

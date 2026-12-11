@@ -1,0 +1,14 @@
+{"updated":"11.12.2026","items":[
+{"id":"psykoterapiatutkimus27","type":"kongress","scope":"fi","t":["XXII Psykoterapiatutkimuksen päivät","XXII Psykoterapiatutkimuksen päivät"],"start":"2027-02-18","end":"2027-02-19","place":"Jyväskylä","reg":{"label":["Program och anmälan publiceras i december 2026","Ohjelma ja ilmoittautuminen julkaistaan joulukuussa 2026"],"date":""},"url":"https://www.jyu.fi/fi/uutinen/abstraktikutsu-xxii-psykoterapiatutkimuksen-paiville-jyvaskylaan-18-1922027"},
+{"id":"ecnpws27","type":"kurs","scope":"eu","t":["ECNP Workshop för tidiga forskare","ECNP-työpaja aloitteleville tutkijoille"],"start":"2027-03-18","end":"2027-03-21","place":"Nice, Frankrike","reg":{"label":["Se ECNP:s kalender för ansökningstid","Katso hakuaika ECNP:n kalenterista"],"date":""},"url":"https://www.ecnp.eu/meetings/early-career-workshop/general-information/"},
+{"id":"epa2027","type":"kongress","scope":"eu","t":["EPA 2027 – 35th European Congress of Psychiatry","EPA 2027 – 35. eurooppalainen psykiatrikongressi"],"start":"2027-04-03","end":"2027-04-06","place":"Florens, Italien","reg":{"label":["Tidig anmälan till 27.1.2027","Varhainen ilmoittautuminen 27.1.2027 asti"],"date":"2027-01-27"},"url":"https://epa-congress.org/"},
+{"id":"ecnp2027","type":"kongress","scope":"eu","t":["ECNP Congress 2027 (40:e)","ECNP-kongressi 2027 (40.)"],"start":"2027-09-25","end":"2027-09-28","place":"Barcelona, Spanien","reg":{"label":["Anmälan öppnar 2027 – se ECNP","Ilmoittautuminen aukeaa 2027 – katso ECNP"],"date":""},"url":"https://www.ecnp.eu/meetings/"}
+],
+"watch":[
+{"t":["Suomen Psykiatriyhdistys – tapahtumat","Suomen Psykiatriyhdistys – tapahtumat"],"url":"https://www.psyli.fi/"},
+{"t":["Duodecim Koulutus – psykiatrin kurser","Duodecim Koulutus – psykiatrian kurssit"],"url":"https://www.duodecimkoulutus.fi/"},
+{"t":["Suomen Lääkäriliitto – koulutuskalenteri","Suomen Lääkäriliitto – koulutuskalenteri"],"url":"https://www.laakariliitto.fi/koulutus/"},
+{"t":["EPA – European Psychiatric Association","EPA – European Psychiatric Association"],"url":"https://www.europsy.net/"},
+{"t":["ECNP – kalender","ECNP – kalenteri"],"url":"https://www.ecnp.eu/meetings/"},
+{"t":["WPA – World Psychiatric Association","WPA – World Psychiatric Association"],"url":"https://www.wpanet.org/"}
+]}
